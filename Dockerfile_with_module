@@ -1,0 +1,34 @@
+# --- STAGE 1: Build Binary ---
+# Tetap gunakan image Go (alpine) untuk kompilasi
+FROM golang:1.21-alpine AS builder
+
+WORKDIR /src
+
+# 1. Salin file modul terlebih dahulu
+# Ini adalah file yang mendaftar dependensi Anda
+COPY go.mod go.sum ./
+
+# 2. Unduh dependensi
+# Docker akan men-cache layer ini. Build ulang akan super cepat 
+# jika Anda tidak mengubah dependensi (go.mod).
+RUN go mod download
+RUN go mod verify
+
+# 3. Salin SEMUA file kode sumber Anda (.go, dll)
+COPY . .
+
+# 4. Bangun aplikasi
+# Perhatikan '.' di akhir. Ini memberi tahu Go untuk 
+# membangun semua file di direktori saat ini.
+ENV CGO_ENABLED=0
+RUN go build -o /app -ldflags '-w -s' .
+
+
+# --- STAGE 2: Final Image (Super Kecil) ---
+# Bagian ini sama persis
+FROM scratch
+
+COPY --from=builder /app /app
+USER 1001
+EXPOSE 8080
+CMD [ "/app" ]

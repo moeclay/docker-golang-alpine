@@ -1,0 +1,32 @@
+# --- STAGE 1: Build Binary ---
+# Gunakan image Go (alpine) untuk kompilasi
+FROM golang:1.21-alpine AS builder
+
+WORKDIR /src
+
+# Cukup copy file Go Anda satu kali
+COPY main.go .
+
+# Perintah build PENTING:
+# CGO_ENABLED=0: Membuat binary statis murni (tidak link ke C library)
+# -ldflags '-w -s': Menghapus debug symbols agar file lebih kecil
+ENV CGO_ENABLED=0
+RUN go build -o /app -ldflags '-w -s' main.go
+
+
+# --- STAGE 2: Final Image (Super Kecil) ---
+# Mulai dari image kosong (0MB)
+FROM scratch
+
+# Salin HANYA file binary dari stage builder
+COPY --from=builder /app /app
+
+# (Opsional tapi direkomendasikan) 
+# Menjalankan kontainer sebagai user non-root
+USER 1001
+
+# Expose port
+EXPOSE 8080
+
+# Perintah untuk menjalankan binary
+CMD [ "/app" ]

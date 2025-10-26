@@ -1,0 +1,47 @@
+# ===================================================================
+# Node.js .gitignore
+# ===================================================================
+
+# 1. Ketergantungan (Paling Penting!)
+# Folder ini berisi semua library pihak ketiga (bisa berukuran GIGABYTE).
+# Selalu bisa di-generate ulang dengan 'npm install'.
+/node_modules
+
+# 2. File Rahasia (Secrets) & Lingkungan (Environment)
+# JANGAN PERNAH menyimpan file .env di Git. File ini berisi
+# password database, API key, dll.
+.env
+.env.*
+!.env.example
+
+# 3. Build Output
+# Folder hasil kompilasi (misalnya dari TypeScript, Webpack, React, Vue)
+/dist
+/build
+/out
+/.next
+
+# 4. Log
+# File log yang dibuat saat aplikasi berjalan.
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log
+yarn-debug.log*
+
+# 5. Output Tes
+# Laporan hasil tes (coverage)
+/coverage
+/.nyc_output
+
+# 6. File IDE & Sistem Operasi
+# Pengaturan editor spesifik pengguna & file sampah OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 7. Paket
+# Hasil dari 'npm pack'
+*.tgz

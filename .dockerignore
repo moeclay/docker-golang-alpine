@@ -1,0 +1,9 @@
+# Abaikan folder git
+.git
+
+# Abaikan file env
+.env
+
+# Abaikan hasil build lokal (jika ada)
+*.exe
+app
